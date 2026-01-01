@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASLA ONE - Full Stack Development Program</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-top: 15px;
+        }
+        
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .highlight-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #fff;
+            transition: transform 0.3s ease;
+            color: #2c3e50;
+        }
+        
+        .feature-card strong {
+            color: #c70000;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .feature-card p {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .month-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .month-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+        
+        .month-title {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .month-card ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .month-card li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .project-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .project-box h4 {
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+        
+        .ai-section {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .ai-section h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .pricing {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .price-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .price-amount {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: 700;
+        }
+        
+        .internship-box {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .checkmark {
+            color: #38ef7d;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 WASLA ONE</h1>
+            <div class="subtitle">Full Stack Development Program</div>
+            <div class="badge-container">
+                <div class="badge">⏱️ Duration: 6 Months</div>
+                <div class="badge">🏢 Mode: Offline</div>
+                <div class="badge">💼 Internship Offered</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="highlight-box">
+                <h3>🏆 Why This Full Stack Course is Special</h3>
+                <p>This is not just another coaching class. This course is designed to make you industry-ready, not just "course-complete".</p>
+                <div class="features">
+                    <div class="feature-card">
+                        <strong>🚀 Real World Projects</strong>
+                        <p>Build and deploy live websites & apps</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>🛠️ Industry Tools</strong>
+                        <p>Learn tools used by real companies</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>💼 Internship Opportunities</strong>
+                        <p>Get real work experience</p>
+                    </div>
+                    <div class="feature-card">
+                        <strong>📈 Strong Portfolio</strong>
+                        <p>Build impressive GitHub + Resume</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">📚 6 Month Curriculum</h2>
+                
+                <div class="month-card">
+                    <div class="month-title">Month 1 — Web & Programming Foundations</div>
+                    <ul>
+                        <li>How internet & web works</li>
+                        <li>HTML5 complete syllabus</li>
+                        <li>CSS3 fundamentals, Flexbox & Grid</li>
+                        <li>Responsive design for mobile</li>
+                        <li>JavaScript basics: variables, arrays, functions, objects</li>
+                    </ul>
+                    <div class="project-box">
+                        <h4>🛠️ Projects:</h4>
+                        <ul>
+                            <li>Portfolio Page</li>
+                            <li>Restaurant Landing Page</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="month-card">
+                    <div class="month-title">Month 2 — Advanced JavaScript & Git/GitHub</div>
+                    <ul>
+                        <li>ES6+ modern JavaScript</li>
+                        <li>Promises & async-await</li>
+                        <li>DOM manipulation in depth</li>
+                        <li>APIs & JSON usage</li>
+                        <li>Git complete: commits, branches, merge, push/pull</li>
+                        <li>GitHub profile building</li>
+                    </ul>
+                    <div class="project-box">
+                        <h4>🛠️ Projects:</h4>
+                        <ul>
+                            <li>Weather App using live API</li>
+                            <li>To-Do App with local storage</li>
+                            <li>Expense Tracker App</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="month-card">
+                    <div class="month-title">Month 3 — React Frontend Development</div>
+                    <ul>
+                        <li>React core concepts</li>
+                        <li>Components & props, State & hooks</li>
+                        <li>Conditional rendering</li>
+                        <li>Forms & validation</li>
+                        <li>React Router</li>
+                        <li>API calls in React</li>
+                        <li>UI/UX basics</li>
+                    </ul>
+                    <div class="project-box">
+                        <h4>🛠️ Projects:</h4>
+                        <ul>
+                            <li>Full React Frontend Project</li>
+                            <li>E-Commerce Frontend</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="month-card">
+                    <div class="month-title">Month 4 — Backend & Databases</div>
+                    <ul>
+                        <li>Node.js fundamentals</li>
+                        <li>Express framework</li>
+                        <li>REST APIs from scratch</li>
+                        <li>MongoDB or PostgreSQL basics</li>
+                        <li>Database schema designing</li>
+                        <li>Authentication: JWT, hashing, sessions</li>
+                    </ul>
+                    <div class="project-box">
+                        <h4>🛠️ Projects:</h4>
+                        <ul>
+                            <li>Task Management Backend API</li>
+                            <li>Blog Backend with Database</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="month-card">
+                    <div class="month-title">Month 5 — AWS & Full Stack Integration</div>
+                    <ul>
+                        <li>Cloud computing concepts</li>
+                        <li>AWS account & EC2 hands-on</li>
+                        <li>Deploy Backend on AWS</li>
+                        <li>Deploy Frontend on AWS (EC2 or S3 + CloudFront)</li>
+                        <li>S3 bucket for image upload</li>
+                        <li>RDS database basics</li>
+                    </ul>
+                    <div class="project-box">
+                        <h4>🛠️ Cloud Projects (Resume-Ready):</h4>
+                        <ul>
+                            <li>Full Stack app deployed on AWS</li>
+                            <li>Image upload app using S3</li>
+                            <li>Portfolio with custom domain</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="month-card">
+                    <div class="month-title">Month 6 — Career Track + Internship</div>
+                    <ul>
+                        <li>Interview preparation</li>
+                        <li>Resume & portfolio building</li>
+                        <li>GitHub & LinkedIn optimization</li>
+                        <li>Freelancing introduction</li>
+                        <li>Mock interviews</li>
+                        <li>Company workflow overview</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="ai-section">
+                <h3>🤖 AI + RAG + System Design Track</h3>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">Get ahead of the curve! Perfect for students wanting to work in AI startups, big tech companies, and LLM integration.</p>
+                
+                <h4 style="margin-top: 20px; margin-bottom: 10px;">You Will Learn:</h4>
+                <ul style="margin-left: 20px;">
+                    <li>LLMs & AI fundamentals</li>
+                    <li>Professional Prompt Engineering</li>
+                    <li>Retrieval Augmented Generation (RAG)</li>
+                    <li>Vector databases</li>
+                    <li>Large scale backend & system design</li>
+                </ul>
+                
+                <h4 style="margin-top: 25px; margin-bottom: 10px;">🔥 Premium AI Projects:</h4>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin: 10px 0;">
+                    <strong>Project 1: AI Chatbot with Your Own Data</strong>
+                    <p>Upload PDFs/notes, chatbot answers using RAG & vector database</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin: 10px 0;">
+                    <strong>Project 2: AI Knowledge Base for Business</strong>
+                    <p>FAQ bot with multi-document support, admin panel & analytics</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin: 10px 0;">
+                    <strong>Project 3: AI HR Assistant</strong>
+                    <p>Trained on company policies, answers HR questions</p>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.1em; font-weight: 600;">👉 This track is future-proof, high-demand, high-salary</p>
+            </div>
+            
+            <div class="internship-box">
+                <h3>💼 Internship Pathway</h3>
+                <p style="margin-bottom: 15px;">Students who complete projects, clear internal tests, and show consistency will get internship opportunities.</p>
+                <h4>Internship Includes:</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><span class="checkmark">✓</span> Real-world project work</li>
+                    <li><span class="checkmark">✓</span> Mentor guidance</li>
+                    <li><span class="checkmark">✓</span> Experience letter</li>
+                    <li><span class="checkmark">✓</span> Strong recommendation</li>
+                </ul>
+            </div>
+            
+            <div class="pricing">
+                <h2 class="section-title">💳 Payment Options</h2>
+                
+                <div class="price-card">
+                    <h3>Full Stack Course</h3>
+                    <div class="price-amount">₹15,000 / 6 Months</div>
+                    <p style="margin-top: 10px;">
+                        <strong>Upfront Payment:</strong> 30% = ₹4,500<br>
+                        <strong>Remaining:</strong> Easy monthly installments
+                    </p>
+                </div>
+                
+                <div class="price-card">
+                    <h3>Other Courses</h3>
+                    <p><strong>Upfront Payment:</strong> 50% required</p>
+                </div>
+                
+                <p style="margin-top: 20px; text-align: center; font-weight: 600; color: #667eea;">
+                    ✨ No hidden charges | No fake certificates | Real skills, real projects ✨
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>WASLA ONE</strong> - Building Future-Ready Developers</p>
+            <p style="margin-top: 5px; opacity: 0.8;">We teach how companies actually work, not just theory.</p>
+        </div>
+    </div>
+</body>
+</html>
